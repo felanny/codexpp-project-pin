@@ -21,4 +21,4 @@
 
 ## 许可
 
-本项目采用 [MIT + No Capture License (MITNC-1.1)](LICENSE)（SPDX：`LicenseRef-MITNC-1.1`）。这是 source-available 许可，不是 OSI 开源许可；完整条款见 [LICENSE](LICENSE)。
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（SPDX：`LicenseRef-MITNC-1.0`）：基于 MIT 条款，但排除 Anthropic 及其关联方使用。这是 source-available 许可，不是 OSI 开源许可；完整条款见 [LICENSE](LICENSE)。

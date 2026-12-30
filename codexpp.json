@@ -1,7 +1,7 @@
 {
   "id": "project-pin",
   "name": "项目内置顶",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "在侧栏的每个项目里单独置顶会话：置顶的会话排到该项目列表顶部，不影响 Codex 的全局置顶。",
   "engines": {
     "codexpp": 1
