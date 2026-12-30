@@ -11,23 +11,29 @@ codexPlus.extension({
     const LABEL_UNPIN = "取消项目内置顶";
 
     // 与 Codex 原生「置顶」同一套 16 栅格填充图标（图钉）。
-    const PIN_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor" data-codex-session-action-icon="fill"><path d="M9.1875 2.225c0.5375-0.7875 1.6625-0.925 2.35-0.225l2.55 2.55c0.6875 0.6875 0.5625 1.8-0.225 2.35l-2.7 1.95 0 0.0125c-0.175 0.1125-0.2875 0.2875-0.3375 0.475l-0.6625 2.9 0 0c-0.175 0.7125-0.6625 1.225-1.2625 1.4125-0.6 0.1875-1.2625 0.0375-1.75-0.45l-1.8-1.8-2.975 2.975c-0.2125 0.2-0.5375 0.2-0.75 0-0.2-0.2125-0.2-0.5375 0-0.75l2.975-2.975-1.7125-1.7125c-0.4875-0.4875-0.6375-1.15-0.45-1.7625 0.1875-0.6 0.6875-1.075 1.4125-1.25l0 0 2.9-0.675c0.1875-0.0375 0.3625-0.1625 0.475-0.325l0.0125 0 1.95-2.7 0 0z"></path></svg>';
+    const PIN_PATH = "M9.1875 2.225c0.5375-0.7875 1.6625-0.925 2.35-0.225l2.55 2.55c0.6875 0.6875 0.5625 1.8-0.225 2.35l-2.7 1.95 0 0.0125c-0.175 0.1125-0.2875 0.2875-0.3375 0.475l-0.6625 2.9 0 0c-0.175 0.7125-0.6625 1.225-1.2625 1.4125-0.6 0.1875-1.2625 0.0375-1.75-0.45l-1.8-1.8-2.975 2.975c-0.2125 0.2-0.5375 0.2-0.75 0-0.2-0.2125-0.2-0.5375 0-0.75l2.975-2.975-1.7125-1.7125c-0.4875-0.4875-0.6375-1.15-0.45-1.7625 0.1875-0.6 0.6875-1.075 1.4125-1.25l0 0 2.9-0.675c0.1875-0.0375 0.3625-0.1625 0.475-0.325l0.0125 0 1.95-2.7 0 0z";
+    const PIN_ICON = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor" data-codex-session-action-icon="fill"><path d="${PIN_PATH}"></path></svg>`;
+    const PIN_MASK_URL = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#000" d="${PIN_PATH}"/></svg>`)}")`;
 
     const CSS = `
-      button.${BUTTON_CLASS}[data-project-pinned="true"] {
-        color: var(--color-text-accent, #0169cc) !important;
-      }
-      /* 项目内置顶的行在左侧留白处点一个小圆点，不占布局，方便一眼看出是置顶项 */
+      /* 项目内置顶的行左侧显示图钉：颜色取 Codex 原生置顶后图钉的填充色，左边与项目图标对齐，再向右固定偏移 4px，不占布局 */
       ${ROW_SELECTOR}[data-codex-project-pinned="true"]::before {
         content: "";
         position: absolute;
-        left: 3px;
+        left: calc(var(--padding-row-cell-x, var(--padding-row-x, 8px)) + 4px);
         top: 50%;
-        width: 3px;
-        height: 3px;
-        margin-top: -1.5px;
-        border-radius: 9999px;
-        background: var(--color-text-accent, #0169cc);
+        width: 12px;
+        height: 12px;
+        transform: translateY(-50%);
+        background-color: var(--color-text-secondary-ghost, rgba(26, 28, 31, 0.495));
+        -webkit-mask-image: ${PIN_MASK_URL};
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        -webkit-mask-size: contain;
+        mask-image: ${PIN_MASK_URL};
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: contain;
         pointer-events: none;
       }
     `;
